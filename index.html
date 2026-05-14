@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Bishkek Spotter — монетизация парковок в Бишкеке</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <header class="header">
+        <div class="container header-flex">
+            <div class="logo">
+                <span class="logo-icon">🔘</span>
+                <span>Bishkek<span class="accent">Spotter</span></span>
+            </div>
+            <nav class="nav">
+                <a href="#model">Модель</a>
+                <a href="#demo">Демо</a>
+                <a href="#pricing">Бизнесу</a>
+                <a href="#analytics">Аналитика</a>
+            </nav>
+            <button class="btn-outline" id="partnerBtn">Стать партнёром</button>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero -->
+        <section class="hero">
+            <div class="container">
+                <div class="hero-grid">
+                    <div class="hero-text">
+                        <div class="badge">🚀 Запускаем в Бишкеке</div>
+                        <h1>Превратите <span class="gradient">парковочные места</span> в прибыль для бизнеса и города</h1>
+                        <p>Bishkek Spotter — B2B-платформа, которая монетизирует парковочные данные через CPA, SaaS-подписки и аналитику для мэрии.</p>
+                        <div class="hero-buttons">
+                            <button class="btn-primary" id="demoBtn">Попробовать демо</button>
+                            <button class="btn-outline" id="contactSales">Связаться с отделом продаж</button>
+                        </div>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="stat-card-glow">
+                            <span class="stat-number">500+</span>
+                            <span>парковок в центре</span>
+                        </div>
+                        <div class="stat-card-glow">
+                            <span class="stat-number">15 000</span>
+                            <span>водителей ежемесячно</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Блок монетизации (3 столбца) -->
+        <section id="model" class="model">
+            <div class="container">
+                <h2 class="section-title">Как мы зарабатываем</h2>
+                <div class="model-grid">
+                    <div class="model-card">
+                        <div class="model-icon">🤝</div>
+                        <h3>CPA-офферы</h3>
+                        <p>Заведения платят за каждого приведённого клиента. Водитель видит скидку при парковке.</p>
+                        <div class="price-tag">от 30 сом за лида</div>
+                    </div>
+                    <div class="model-card">
+                        <div class="model-icon">🏢</div>
+                        <h3>SaaS для бизнеса</h3>
+                        <p>Premium-видимость на карте. Кафе, аптеки, салоны подключают подписку.</p>
+                        <div class="price-tag">$20–50 / месяц</div>
+                    </div>
+                    <div class="model-card">
+                        <div class="model-icon">📊</div>
+                        <h3>Data Mining</h3>
+                        <p>Тепловые карты и отчёты для мэрии и девелоперов. Планирование паркингов.</p>
+                        <div class="price-tag">от $500 за отчёт</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Демо-карта (интерактив, без бронирования) -->
+        <section id="demo" class="demo-section">
+            <div class="container">
+                <h2 class="section-title">Посмотрите, как работает офферная модель</h2>
+                <p class="subtitle">Кликните на любую парковку — получите промокод от ближайшего бизнеса</p>
+                <div class="demo-map-container">
+                    <div id="demoMap" class="demo-map"></div>
+                    <div id="demoOfferCard" class="demo-offer hidden">
+                        <div class="offer-inner">
+                            <span id="offerIcon">☕</span>
+                            <div>
+                                <h4 id="offerBizName">Sierra Coffee</h4>
+                                <p id="offerDesc">Промокод PARK50 — скидка 50 сомов</p>
+                            </div>
+                            <button id="demoUseOffer" class="small-btn">Активировать</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="demo-note">*Реальные данные по улицам Киевская, Токтогула, Московская, Боконбаева</div>
+            </div>
+        </section>
+
+        <!-- Тарифы для бизнеса -->
+        <section id="pricing" class="pricing">
+            <div class="container">
+                <h2 class="section-title">Тарифы для бизнеса</h2>
+                <div class="pricing-grid">
+                    <div class="pricing-card">
+                        <h3>Базовый</h3>
+                        <div class="price">$19<span>/мес</span></div>
+                        <ul>
+                            <li>Приоритет на карте 8 часов в день</li>
+                            <li>До 3 офферов в месяц</li>
+                            <li>Базовая статистика</li>
+                        </ul>
+                        <button class="btn-outline">Выбрать</button>
+                    </div>
+                    <div class="pricing-card popular">
+                        <div class="popular-badge">🔥 Самый популярный</div>
+                        <h3>Премиум</h3>
+                        <div class="price">$49<span>/мес</span></div>
+                        <ul>
+                            <li>Круглосуточный приоритет + метка "Только для клиентов"</li>
+                            <li>Неограниченные офферы</li>
+                            <li>Пуш-уведомления паркующимся</li>
+                            <li>Аналитика конкурентов</li>
+                        </ul>
+                        <button class="btn-primary">Подключить</button>
+                    </div>
+                    <div class="pricing-card">
+                        <h3>Корпоративный</h3>
+                        <div class="price">Индивидуально</div>
+                        <ul>
+                            <li>Собственный менеджер</li>
+                            <li>Интеграция с вашей CRM</li>
+                            <li>Приоритет во всём городе</li>
+                        </ul>
+                        <button class="btn-outline">Связаться</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Аналитика для мэрии и девелоперов -->
+        <section id="analytics" class="analytics">
+            <div class="container">
+                <div class="analytics-grid">
+                    <div class="analytics-text">
+                        <h2>Данные, которые изменят Бишкек</h2>
+                        <p>Мы собираем обезличенные данные о парковочном спросе: тепловые карты, пиковые часы, зоны дефицита.</p>
+                        <ul>
+                            <li>📈 87% загруженность в центре по вечерам</li>
+                            <li>📍 Самые проблемные улицы: Киевская, Токтогула</li>
+                            <li>🏗️ Девелоперы уже используют наши отчёты для строительства паркингов</li>
+                        </ul>
+                        <button class="btn-primary" id="analyticsReportBtn">Скачать пример отчёта (PDF)</button>
+                    </div>
+                    <div class="analytics-chart">
+                        <canvas id="heatmapCanvas" width="500" height="300" style="width:100%; height:auto; border-radius: 28px;"></canvas>
+                        <p class="chart-label">Тепловая карта спроса, центр Бишкека</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Форма заявки для бизнеса -->
+        <section class="contact-form">
+            <div class="container">
+                <h2>Станьте партнёром Bishkek Spotter</h2>
+                <p>Подключите свой бизнес к платформе и привлекайте клиентов с парковок</p>
+                <form id="partnerForm">
+                    <input type="text" placeholder="Название компании" required>
+                    <input type="text" placeholder="Контактное лицо" required>
+                    <input type="tel" placeholder="Телефон" required>
+                    <input type="email" placeholder="Email" required>
+                    <button type="submit" class="btn-primary">Отправить заявку</button>
+                </form>
+                <div id="formMessage"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>© 2025 Bishkek Spotter. Инновационные парковочные решения для Бишкека.</p>
+            <p>Контакты: hello@bishkekspotter.kg | +996 700 123 456</p>
+        </div>
+    </footer>
+
+    <!-- Модалка для уведомлений -->
+    <div id="globalModal" class="modal hidden">
+        <div class="modal-content">
+            <span id="modalIcon">✅</span>
+            <h3 id="modalTitle"></h3>
+            <p id="modalMessage"></p>
+            <button id="closeModalBtn">Закрыть</button>
+        </div>
+    </div>
+</body>
+</html>
